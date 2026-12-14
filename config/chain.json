@@ -1,0 +1,8 @@
+{
+  "edges": [
+    {"from": "root", "to": "admin", "scope": ["read", "write"], "expiry": 1},
+    {"from": "admin", "to": "viewer", "scope": ["read", "write", "admin"], "expiry": 2},
+    {"from": "viewer", "to": "admin", "scope": ["read"], "expiry": null},
+    {"from": "viewer", "to": "svc", "scope": ["read"], "expiry": 3}
+  ]
+}
