@@ -6,20 +6,24 @@
 
 ```bash
 cd authchain
-python -m pip install -e .
+python -m pip install "authchain @ git+https://github.com/xuange-hu/authchain@v1"
 python -m authchain --chain config/chain.json
 python -m authchain --chain config/chain.json --format json
 python -m authchain --chain config/chain.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 authchain report
   scanned   : 4
-  findings  : 2
-  [critical  ] AC001 chain.json:2 scope widened along delegation
-             evidence: admin -> viewer + write (added:write)
+  findings  : 3
+  [critical] AC001 chain.json:2 scope widened along delegation
+             evidence: admin->viewer added=['admin']
+  [high    ] AC003 chain.json:1 cycle in delegation graph
+             evidence: cycle detected in delegation graph
+  [medium  ] AC004 chain.json:3 delegation without expiry
+             evidence: viewer->admin expiry=null
 ```
 
 ## 规则表
